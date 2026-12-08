@@ -142,6 +142,8 @@ body{overflow-x:clip}
 .play.zx::after{z-index:1;transition:opacity .5s}
 .play.zx .in{transition:opacity .45s,transform .45s}
 .zx-chip{position:absolute;top:16px;left:16px;z-index:3;font-size:.76rem;font-weight:600;letter-spacing:.06em;color:#fff;background:rgba(20,28,34,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 12px;transition:opacity .4s}
+.zx-status{margin-top:10px;font-size:.86rem;line-height:1.6;color:rgba(255,255,255,.88)}
+.zx-status b{display:inline-block;margin-right:8px;padding:1px 7px;border-radius:3px;background:rgba(242,211,154,.22);color:#f2d39a;font-weight:600;font-size:.78rem}
 .zx-hint{display:inline-flex;margin-top:14px;font-size:.84rem;color:#f2d39a;border-bottom:1px dashed rgba(242,211,154,.6)}
 .play.zx.on video{opacity:1}
 .play.zx img{transition:transform .6s,filter .5s}
@@ -1500,7 +1502,7 @@ details.wk-case>header{display:none}
     <div class="hero-left">
       <p class="kicker">AI 互动叙事 &nbsp;/&nbsp; 角色与情感设计 <span aria-hidden="true"></span></p>
       <h1>用 AI 把故事做成<br><span class="ul">能看、能玩<svg viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12C40 5 90 4 130 7s55 5 67 2"/></svg></span>的作品</h1>
-      <p class="hx-intro">软件工程背景，现在在一家 AI 短剧公司做 AI 产品经理：把编剧和责编的判断写成 Prompt、Skill 和检查规则，让模型稳定产出。业余写同人、做互动叙事游戏，用 Claude 写代码、GPT 生图，一个人把想法做成能玩的作品。</p>
+      <p class="hx-intro">软件工程背景，现在在一家研发剧本创作 Agent 的 AI 公司做 AI 产品经理：把编剧和责编的判断写成 Prompt、Skill 和检查规则，让模型稳定产出。业余写同人、做互动叙事游戏，用 Claude 写代码、GPT 生图，一个人把想法做成能玩的作品。</p>
       <ul class="hx-rows" aria-label="代表成果">
         <li><a href="#work"><b>~350</b><span>张题材剧情卡<small>短剧直出 Agent · 现在的工作</small></span><i aria-hidden="true">→</i></a></li>
         <li><a href="#truth"><b>2</b><span>个可玩 Demo<small>《真相》视觉小说 · 时间胶囊，AI 协作开发</small></span><i aria-hidden="true">→</i></a></li>
@@ -1540,7 +1542,7 @@ details.wk-case>header{display:none}
       <li><a href="#work" data-tone="p"><span class="ix-no">N°01</span><span class="ix-main"><strong>短剧直出 Agent · 现在的工作</strong><small>PROMPT · SKILL · AGENT WORKFLOW</small></span><span class="ix-kind">AI 产品</span><span class="ix-arr" aria-hidden="true">→</span></a></li>
       <li><a href="#education" data-tone="g"><span class="ix-no">N°02</span><span class="ix-main"><strong>智能批改与学情分析</strong><small>PRD · OCR · LLM</small></span><span class="ix-kind">实习 → 毕设</span><span class="ix-arr" aria-hidden="true">→</span></a></li>
       <li class="ix-grp">PART 2 · 个人作品 · 游戏策划</li>
-      <li><a href="#truth" data-tone="p"><span class="ix-no">N°03</span><span class="ix-main"><strong>《真相》· 网页视觉小说</strong><small>VISUAL NOVEL · CLAUDE 编程 · GPT 生图</small></span><span class="ix-kind">原创故事</span><span class="ix-arr" aria-hidden="true">→</span></a></li>
+      <li><a href="#truth" data-tone="p"><span class="ix-no">N°03</span><span class="ix-main"><strong>《真相》· 可交互视觉小说</strong><small>VISUAL NOVEL · CLAUDE 编程 · GPT 生图</small></span><span class="ix-kind">原创故事</span><span class="ix-arr" aria-hidden="true">→</span></a></li>
       <li><a href="#capsule" data-tone="b"><span class="ix-no">N°04</span><span class="ix-main"><strong>时间胶囊 · 可玩 Demo</strong><small>GAME DESIGN · PLAYABLE</small></span><span class="ix-kind">玩法设计</span><span class="ix-arr" aria-hidden="true">→</span></a></li>
       <li><a href="#fanfic" data-tone="g"><span class="ix-no">N°05</span><span class="ix-main"><strong>《世界之外》角色卡设计 · 让 AI 按角色卡说话</strong><small>CHARACTER · WRITING · PERSONA PROMPT</small></span><span class="ix-kind">角色卡设计</span><span class="ix-arr" aria-hidden="true">→</span></a></li>
       <li><a href="#ifline" data-tone="b"><span class="ix-no">N°06</span><span class="ix-main"><strong>if 线 · 用一组基因串起两个副本</strong><small>NARRATIVE · BRANCH</small></span><span class="ix-kind">剧情设计</span><span class="ix-arr" aria-hidden="true">→</span></a></li>
@@ -1557,7 +1559,7 @@ details.wk-case>header{display:none}
 <section class="section" id="work" aria-labelledby="work-t">
   <div class="wrap"><span class="sec-num" aria-hidden="true">01</span>
     <div class="sec-head"><div><p class="sec-no">N°01 · 现在的工作 · AI 产品经理</p><h2 id="work-t">让 AI 稳定写出能拍的短剧剧本</h2></div>
-      <p class="lead">在一家 AI 短剧公司做“短剧直出 Agent”。我把编剧和责编的判断标准写成提示词、Skill 和检查规则，让模型产出的剧本少返工。</p></div>
+      <p class="lead">在一家研发剧本创作 Agent 的 AI 公司做“短剧直出 Agent”。我把编剧和责编的判断标准写成提示词、Skill 和检查规则，让模型产出的剧本少返工。</p></div>
 
     <ul class="wk-duty" aria-label="日常职责">
       <li><b>Prompt 调优</b><span>定位生成问题，改提示词</span></li>
@@ -1830,15 +1832,15 @@ details.wk-case>header{display:none}
 <section class="section" id="truth" aria-labelledby="truth-t">
   <div class="wrap"><span class="sec-num" aria-hidden="true">03</span>
     <div class="sec-head"><div><p class="sec-no">N°03 · 原创故事 · AI 协作制作的视觉小说</p><h2 id="truth-t">《真相》：一首没有作词人的童谣</h2></div>
-      <p class="lead">我负责编剧和玩法设计，并担任制作人：程序交给 Claude，美术交给 GPT 生图。我拆需求、写指令、验收和迭代，一个人做出了一部电脑和手机都能玩的网页视觉小说。</p></div>
+      <p class="lead">我负责编剧和玩法设计，并担任制作人：程序交给 Claude，美术交给 GPT 生图。我拆需求、写指令、验收和迭代，一个人做出了一部电脑和手机都能玩的可交互视觉小说。</p></div>
     <div class="truth">
       <div class="box film-card"><span class="tape t-apricot" aria-hidden="true"></span><div class="film-in">
-        <p style="margin-bottom:16px">现代大学生为了一份音乐课作业，回到民国调查一首传遍全国、却查不到作词人的童谣。她发现作词人是一名情报员，歌词就是传给前线的情报。他没能等到被世人知道的那天。</p>
+        <p style="margin-bottom:16px">现代大学生为了一份音乐课作业，机缘巧合下回到民国调查一首传遍全国、却查不到作词人的童谣。通过种种经历，她发现作词人是一名情报员，歌词就是传给前线的情报。但是这名作词人没能等到被世人知道的那天。</p>
         <dl>
           <dt>题材</dt><dd>穿越 · 平行世界 · 历史演义</dd>
           <dt>视角</dt><dd>第二人称，“你”就是穿越的女主</dd>
           <dt>人物</dt><dd>男主以作词家身份潜伏的情报员；女主穿越后成了无名歌女</dd>
-          <dt>结局</dt><dd>她知道了真相，却选择不公开：全国传唱这首歌的人，早已都成了情报员</dd>
+          <dt>结局</dt><dd>女主知道了真相，却没有公开男主的名字。因为全国传唱这首歌的人，早已都成了情报员，这首歌的作词人也早已是全国人民。</dd>
         </dl></div><p class="photo-cap">《真相》· 民国篇</p>
       </div>
       <div class="play zx" id="zxCard" tabindex="0" aria-label="《真相》第一幕实机演示，鼠标移上来预览">
@@ -1846,9 +1848,10 @@ details.wk-case>header{display:none}
         <video id="zxVideo" src="img/zhenxiang_demo.mp4" poster="img/zhenxiang_demo_poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
         <span class="zx-chip">▶ 实机演示 · 静音预览</span><button type="button" class="zx-full" id="zxFull">▶ 有声完整观看 · 2:20</button>
         <div class="in">
-          <span class="tag">网页视觉小说 · AI 协作 · 持续更新</span>
-          <h3>改编成了网页视觉小说</h3>
+          <span class="tag">可交互视觉小说 · AI 协作 · 持续更新</span>
+          <h3>改编成了可交互视觉小说</h3>
           <p>原文逐句保留，配上画面、音乐和分支选项。电脑上是横屏版，手机竖着打开自动切到竖屏版，存档通用。</p>
+          <p class="zx-status"><b>制作进度</b>竖屏完整版已制作完成，共十章（含序章和终章）；横屏版正在优化插图。</p>
           <span class="zx-hint">鼠标移到这里预览实机演示，点按钮有声观看</span>
         </div>
       </div>
@@ -2288,8 +2291,8 @@ details.wk-case>header{display:none}
   <div class="wrap about"><img class="deco-leaf about-leaf" src="img/deco_leaf.webp" alt="" aria-hidden="true">
     <div><p class="sec-no">ABOUT · 关于</p><h2 id="about-t">关于我</h2></div>
     <div>
-      <p>我是齐佳慧，软件工程背景，笔名冰鲜柠檬水。现在在一家 AI 公司做内容产品，日常是写和调试提示词、测试模型效果，把创作和交付中遇到的问题整理成产品需求。</p>
-      <p>写了几年同人，我最在意的是角色立不立得住、情感是不是真的。现在想把这份判断力用在 AI 内容产品上：让模型写出来的东西，也经得起读者细看。</p>
+      <p>我是齐佳慧，软件工程背景，笔名冰鲜柠檬水。现在在一家 AI 公司做内容产品，日常是设计和调试提示词、测试 AI 模型效果，把创作和交付中遇到的问题整理成产品需求。</p>
+      <p>我深耕内容本身，有自媒体游戏同人经验。擅长设计人设立体的角色，利用哲学思维分析情感，并将这份判断力用在 AI 内容产品上：用 AI 提高创作效率的同时，保证作品质量。</p>
       <div class="skills">
         <span class="tag p">角色与互动叙事设计</span><span class="tag p">玩法策划</span>
         <span class="tag">提示词与 AI 工作流</span><span class="tag">模型效果测试</span>
