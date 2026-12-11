@@ -191,6 +191,7 @@ button:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px
 .letter .from span{font-size:12.5px;color:#5D6E77}
 .letter p{font-family:var(--hand);font-size:17.5px;line-height:1.95;margin-bottom:10px;white-space:pre-line}
 .letter .sig{text-align:right;font-family:var(--hand);font-size:16px;color:#3E4E57;margin-top:8px}
+.letter .wait{color:#8C9AA1;animation:wt 1.2s ease-in-out infinite alternate}@keyframes wt{from{opacity:.35}to{opacity:1}}
 .letter .ai{font-size:11px;color:#8C9AA1;margin-top:16px;border-top:1px dashed #D5DCDF;padding-top:8px;line-height:1.6}
 .openfx{position:relative;height:200px;display:grid;place-items:center}
 .openfx .envelope{transition:transform .6s,opacity .6s}
@@ -382,7 +383,7 @@ button:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px
     <h2 id="nTitle"></h2>
     <p id="nText"></p>
     <div class="progress" id="nProg"></div>
-    <div class="tool">Demo 中的回信是按策划案人设预先写好的示例文案（按角色和心情组合），不连接在线模型。正式版由大模型根据角色设定卡生成。角色立绘为原创角色的 AI 生成图。<br><button class="restart" id="restart">从头再玩</button></div>
+    <div class="tool">回信由大模型（DeepSeek）根据角色设定卡实时生成，经自建接口调用；网络不通或生成失败时，自动用按策划案人设预写的模板兜底。角色立绘为原创角色的 AI 生成图。<br><button class="restart" id="restart">从头再玩</button></div>
   </aside>
 </main>
 
@@ -457,7 +458,7 @@ const NOTES={
  ff:["时间流逝","demo 用快进代替真实等待","正式版中，开启日通过游戏内来信和系统推送送达。对已经不玩的玩家，这条推送也是一次召回。",6],
  open0:["开启仪式","第一步：拆开蜡封","用一个需要亲手完成的动作开场，让打开的时刻有仪式感。",7],
  open1:["开启仪式","第二步：先读当时的自己","先让玩家看到自己当时写下的话、当时的心情和日期。“物是人非”的冲击感来自这一刻。",7],
- open2:["开启仪式","第三步：喜欢的人回信了","正式版中，回信由大模型根据角色设定卡、玩家原话、心情、胶囊类型、封存时长和剧情进度生成，并经过审核；生成失败时用预制模板兜底。本 demo 中是预先写好的示例文案。",8],
+ open2:["开启仪式","第三步：喜欢的人回信了","回信由大模型根据角色设定卡、玩家原话、心情、胶囊类型和封存时长实时生成；生成失败或超时（15 秒）时，自动用预制模板兜底，保证玩家一定能收到信。正式版还会加入剧情进度和内容审核。",8],
  open3:["开启仪式","第四步：现在的回答","让玩家写一句现在的回答，和当时形成对照，存进信匣。也可以马上再埋一颗，形成循环。",9],
  early:["提前开启","可以拆，但没有回信","照顾等不及的玩家，但让等待本身有价值：回信只给等到那天的人。",7]
 };
@@ -677,19 +678,39 @@ function fillMine(){
   }
 }
 function esc(s){return s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]))}
-function showLetter(){
+// 回信接口：部署 Cloudflare Worker 后，把地址填在这里（留空则全部使用预制模板）
+const API_URL="https://capsule-reply.icedlemonade.workers.dev";
+async function aiLetter(c,sp){
+  if(!API_URL)throw new Error("no api");
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),15000);
+  try{
+    const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({char:c.char,mood:c.mood,type:c.type,text:c.text,span:sp}),signal:ctl.signal});
+    if(!r.ok)throw new Error("http "+r.status);
+    const d=await r.json();if(!d.letter)throw new Error("empty");return d;
+  }finally{clearTimeout(t)}
+}
+async function showLetter(){
   const {c}=S.opening;const ch=CHARS[c.char];
-  if(!c.letter){
-    const sp=span(daysBetween(c.sealed,c.openedAt||S.now));
-    const q=c.text.length>40?c.text.slice(0,40)+"……":c.text;
-    const opener=OPEN[c.type][c.char].replace("{span}",sp).replace("{q}",q);
-    c.letter=`<div class="lhead" style="background-image:url(${IMG[c.char].half})"></div><div class="from"><img class="ava" style="--c:${ch.color};width:36px;height:36px" src="${IMG[c.char].face}" alt=""><span>${ch.name} 的回信</span></div>
-     <p>${esc(opener)}</p><p>${BODY[c.char][c.mood]}</p><p>${CLOSE[c.char][0]}</p><div class="sig">${CLOSE[c.char][1]}</div>
-     <div class="ai">示例回信：demo 中按「${ch.name} × ${c.mood}」预先写好。正式版由大模型根据角色设定卡、你的原话、心情、胶囊类型和封存时长（${sp}）生成。</div>`;
-  }
-  $("letter").innerHTML=c.letter;
   $("r1").classList.remove("on");$("r2").classList.add("on");note("open2");
   if(c.state==="sealed")c.state="opened";
+  if(!c.letter){
+    const sp=span(daysBetween(c.sealed,c.openedAt||S.now));
+    const head=`<div class="lhead" style="background-image:url(${IMG[c.char].half})"></div><div class="from"><img class="ava" style="--c:${ch.color};width:36px;height:36px" src="${IMG[c.char].face}" alt=""><span>${ch.name} 的回信</span></div>`;
+    const close=`<p>${CLOSE[c.char][0]}</p><div class="sig">${CLOSE[c.char][1]}</div>`;
+    $("letter").innerHTML=head+`<p class="wait">${ch.name}正在写回信……</p>`;
+    let d=null;try{d=await aiLetter(c,sp)}catch(e){}
+    if(!S.opening||S.opening.c!==c)return;
+    if(d){
+      const paras=d.letter.split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join("");
+      c.letter=head+paras+close+`<div class="ai">这封回信由大模型（DeepSeek）实时生成：输入是角色设定卡、你的原话、心情「${esc(c.mood)}」、胶囊类型和封存时长（${sp}）。</div>`;
+    }else{
+      const q=c.text.length>40?c.text.slice(0,40)+"……":c.text;
+      const opener=OPEN[c.type][c.char].replace("{span}",sp).replace("{q}",q);
+      c.letter=head+`<p>${esc(opener)}</p><p>${BODY[c.char][c.mood]}</p>`+close+`<div class="ai">${API_URL?"在线生成暂时不可用，已自动切换为":""}预制模板回信：按「${ch.name} × ${c.mood}」预先写好。在线时由大模型根据角色设定卡、你的原话、心情、胶囊类型和封存时长（${sp}）实时生成。</div>`;
+    }
+  }
+  $("letter").innerHTML=c.letter;
 }
 $("toNow").onclick=()=>{$("r2").classList.remove("on");$("r3").classList.add("on");note("open3")};
 $("keepBtn").onclick=()=>{
