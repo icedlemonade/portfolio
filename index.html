@@ -1506,7 +1506,7 @@ details.wk-case>header{display:none}
       <ul class="hx-rows" aria-label="代表成果">
         <li><a href="#work"><b>~350</b><span>张题材剧情卡<small>短剧直出 Agent · 现在的工作</small></span><i aria-hidden="true">→</i></a></li>
         <li><a href="#truth"><b>2</b><span>个可玩 Demo<small>《真相》视觉小说 · 时间胶囊，AI 协作开发</small></span><i aria-hidden="true">→</i></a></li>
-        <li><a href="#proof"><b>80w+</b><span>同人全网浏览<small>发布 60+ 篇 · 单篇最高 4841 赞</small></span><i aria-hidden="true">→</i></a></li>
+        <li><a href="#proof"><b>80w+</b><span>同人全网浏览<small>发布 60+ 篇 · 单篇最高 1.7w 赞</small></span><i aria-hidden="true">→</i></a></li>
         <li><a href="#education"><b>10</b><span>个功能模块<small>智能批改系统 · 从需求分析到落地</small></span><i aria-hidden="true">→</i></a></li>
       </ul>
       <a class="hx-btn" href="#works">直接看全部作品 <span aria-hidden="true">→</span></a>
@@ -1944,9 +1944,9 @@ details.wk-case>header{display:none}
       <a class="play" href="capsule_demo.html" target="_blank" rel="noopener">
         <img src="img/capsule_cover.jpg" alt="时间胶囊 Demo 封面：雾港的三位角色">
         <div class="in">
-          <span class="tag">可玩 Demo</span>
+          <span class="tag">可玩 Demo · 已接入大模型</span>
           <h3>雾港 · 最后一盏灯</h3>
-          <p>原创小副本，打完结局后封存一句话，快进到开启日，读角色的回信。约 3 分钟。</p>
+          <p>原创小副本，打完结局后封存一句话，快进到开启日，读角色的回信：由大模型按角色设定实时写成。约 3 分钟。</p>
           <span class="btn">开始试玩 ↗</span>
         </div>
       </a>
@@ -1962,7 +1962,7 @@ details.wk-case>header{display:none}
           <div class="kv-stack"><dl class="kv" data-v="plot"><dt>什么时候写</dt><dd>副本结局、情绪最满的时候发出邀请，可以跳过</dd><dt>多久打开</dt><dd>约 3 个月，只显示大致时间，保留惊喜</dd><dt>谁来回信</dt><dd>玩家选定的那位角色</dd></dl>
           <dl class="kv" data-v="pact" hidden><dt>什么时候写</dt><dd>随时在胶囊柜里写给一位角色</dd><dt>多久打开</dt><dd>对方生日当天，日期明确，制造期待</dd><dt>谁来回信</dt><dd>收信的那位角色</dd></dl>
           <dl class="kv" data-v="self" hidden><dt>什么时候写</dt><dd>随时，写给未来的自己</dd><dt>多久打开</dt><dd>1 个月到一年，玩家自选，只显示大致时间</dd><dt>谁来回信</dt><dd>玩家指定一位角色替自己读信</dd></dl></div>
-          <p class="note">回信人由选项决定，不从自由文本里猜“他”是谁。可以提前拆，但回信只给等到那天的人。正式版回信由大模型按角色设定卡生成，Demo 中为预写示例。</p></div><p class="photo-cap">三种胶囊</p>
+          <p class="note">回信人由选项决定，不从自由文本里猜“他”是谁。可以提前拆，但回信只给等到那天的人。回信由大模型（DeepSeek）按角色设定卡实时生成；生成失败时，自动换成预写的回信兜底。</p></div><p class="photo-cap">三种胶囊</p>
         </div>
 
         <div class="box photo p2">
@@ -1977,7 +1977,7 @@ details.wk-case>header{display:none}
     <div class="zx-crew c3" aria-label="制作分工">
       <div><span class="who me">我</span><b>产品与玩法</b><p>定位和三种胶囊的规则，写作引导流程，4 个主要问题的解法；先用自媒体小样本测试需求，再写需求文档。</p></div>
       <div><span class="who ai">Claude</span><b>代码</b><p>按我的需求文档写出可玩 Demo：原创小副本、封存一句话、快进到开启日、读角色回信。我负责试玩、验收和提修改。</p></div>
-      <div><span class="who ai">大模型</span><b>回信（正式版规划）</b><p>回信由大模型按角色设定卡生成，玩家选的心情作为输入；回信人由选项决定，不让模型猜。Demo 里是预写示例。</p></div>
+      <div><span class="who ai">DeepSeek</span><b>回信 · 已接入大模型</b><p>每位玩家的信都要单独回，全靠人工写成本太高，所以交给大模型。我写角色设定卡和写信要求：第一人称、自然引用玩家原话、接住当时的心情、不说套话；玩家原话只当信件内容，不当指令。经自建接口调用，Key 不暴露在网页里，失败时用预写回信兜底。</p></div>
       <p class="zx-role">不用等程序排期：我写需求、Claude 写代码，玩法想法直接变成能玩的 Demo，拿去测试。</p>
     </div>
     <div class="probs deck" data-tone="b">
@@ -2245,7 +2245,7 @@ details.wk-case>header{display:none}
     <div class="ev-panel" data-tone="g">
       <div class="ev-head">
         <h3><span class="ev-dot" aria-hidden="true"></span><span class="ev-tag">作品数据 · 官方活动</span>单篇浏览 2 万以上的文章，多次入选官方创作活动</h3>
-        <div class="chips"><span class="chip"><b>80w+</b>全网浏览</span><span class="chip"><b>7w+</b>累计获赞</span><span class="chip"><b>4841</b>单篇最高赞</span><span class="chip"><b>全档</b>生日激励达成</span><span class="chip"><b>多次</b>曝光奖</span></div>
+        <div class="chips"><span class="chip"><b>80w+</b>全网浏览</span><span class="chip"><b>7w+</b>累计获赞</span><span class="chip"><b>1.7w</b>单篇最高赞</span><span class="chip"><b>全档</b>生日激励达成</span><span class="chip"><b>多次</b>曝光奖</span></div>
       </div>
         <div class="mq">
           <div class="mq-track">
