@@ -1473,15 +1473,17 @@ details.wk-case>header{display:none}
 .zx-mbox p{margin:12px 0 0;text-align:center;font:.86rem "KaiTi","STKaiti",var(--serif);color:#d8cfc2}
 .zx-x{position:absolute;right:-6px;top:-44px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:1.3rem;cursor:pointer}
 
+/* ===== 文案版：首屏每段首行缩进 ===== */
+.hx-intro .hx-p{display:block;text-indent:2em}
 /* ===== 文案版：正文节选 ===== */
 .excerpt{margin:34px 0 0;display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:start}
-.ex-paper{background:#fffdf8;border:1px solid var(--line);border-radius:4px;padding:26px 30px 20px;box-shadow:0 1px 0 #e9e4d8,0 10px 24px -18px rgba(30,40,54,.35);font-family:var(--serif);font-size:1rem;line-height:2;color:#2a2f3a}
+.ex-paper{background:#fffdf8;border:1px solid var(--line);border-radius:4px;padding:26px 30px 20px;box-shadow:0 1px 0 #e9e4d8,0 10px 24px -18px rgba(30,40,54,.35);font-family:var(--sans);font-size:1rem;font-weight:400;line-height:1.95;color:var(--ink)}
 .ex-paper p{margin:0 0 .5em;text-indent:2em}
 .ex-paper p.ex-k{text-indent:0;font:600 .78rem var(--mono);letter-spacing:.14em;color:#a8743a;margin:0 0 12px}
 .ex-paper p.ex-k small{font:400 .76rem var(--sans);letter-spacing:0;color:var(--muted);margin-left:8px}
-.ex-paper.sm{font-size:.95rem}
+.ex-paper.sm{font-size:.97rem}
 .ex-nm{background:linear-gradient(transparent 58%,#e9dcf5 58%);color:inherit;padding:0 2px}
-.ex-note{margin:14px 4px 0;font-size:.88rem;color:var(--muted);line-height:1.8}
+.ex-note{margin:14px 4px 0;font-size:.92rem;font-weight:500;color:#3f4757;line-height:1.8}
 @media (max-width:900px){.excerpt{grid-template-columns:1fr}.ex-paper{padding:20px 18px}}
 </style>
 </head>
@@ -1511,7 +1513,7 @@ details.wk-case>header{display:none}
     <div class="hero-left">
       <p class="kicker">游戏文案策划 &nbsp;/&nbsp; 女性向 · 乙女向 <span aria-hidden="true"></span></p>
       <h1>先拆懂一个角色，<br>再<span class="ul">替他说话<svg viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12C40 5 90 4 130 7s55 5 67 2"/></svg></span></h1>
-      <p class="hx-intro">我是《世界之外》的同人作者冰鲜柠檬水。我擅长角色性格塑造和故事策划，落笔之前，我先想清楚他吸引人的地方在哪、反差在哪、怎么写才不 OOC。<br>我善于利用 AI 工具提高效率，用 Vibe Coding 将自己的原创故事做成了可交互视觉小说。<br>目前在 AI 短剧公司调试剧本 Agent：设计约 350 张题材剧情卡和“防水台词”规则，Agent 直出剧本过稿率提升 50%。</p>
+      <p class="hx-intro"><span class="hx-p">我是《世界之外》的同人作者冰鲜柠檬水。我擅长角色性格塑造和故事策划，落笔之前，我先想清楚他吸引人的地方在哪、反差在哪、怎么写才不 OOC。</span><span class="hx-p">我善于利用 AI 工具提高效率，用 Vibe Coding 将自己的原创故事做成了可交互视觉小说。</span><span class="hx-p">目前在 AI 短剧公司调试剧本 Agent：设计约 350 张题材剧情卡和“防水台词”规则，Agent 直出剧本过稿率提升 50%。</span></p>
       <ul class="hx-rows" aria-label="代表成果">
         <li><a href="#truth"><b>10</b><span>章原创视觉小说<small>《真相》· 可以直接玩 · 附正文节选</small></span><i aria-hidden="true">→</i></a></li>
         <li><a href="#capsule"><b>3</b><span>种胶囊玩法<small>时间胶囊 · 可玩 Demo · 挂在《世界之外》里的系统设计</small></span><i aria-hidden="true">→</i></a></li>
